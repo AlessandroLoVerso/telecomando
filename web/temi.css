@@ -1,0 +1,107 @@
+/* I colori di ogni tema. Valgono su tutta la pagina (html) e dentro le anteprime, che portano il loro data-tema.
+   Per aggiungerne uno: un blocco qui e il suo pavimento in temi.js. */
+
+:root, [data-tema] {
+  color-scheme: dark;
+  --tondo: 1;
+  --carattere: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --luce-tasto: inset 0 1px 0 rgb(255 255 255 / .2);
+  --incavo: linear-gradient(rgb(0 0 0 / .13), rgb(255 255 255 / .06));
+  --trama: none;
+  --ombra-testo: none;
+  --vivo: #57d694;  /* il pallino quando il PC risponde: verde in ogni tema */
+}
+
+:root, [data-tema="maiolica"] {
+  --fondo: #0f1a40;  --pozzo: #0a1230;  --barra: #0a1230;  --testata: #0f1a40;  --su-testata: #f3efe4;
+  --testo: #f3efe4;  --velato: #aab4d8;  --evidenza: #ebb03c;
+  --tasto: #2c4cae;  --tasto-lato: #182b70;  --su-tasto: #f3efe4;
+  --tasto2: #1d2f73; --tasto2-lato: #101c4c; --su-tasto2: #f3efe4;
+  --forte: #ebb03c;  --forte-lato: #a3741a;  --su-forte: #2a1c02;
+  --fisso: #45ae86;  --fisso-lato: #22694f;  --su-fisso: #04211a;
+  --rosso: #a8455a;  --rosso-lato: #662537;  --su-rosso: #fbeef0;
+  --carta: #f3efe4;  --inchiostro: #14204c;  --segnaposto: #5d678f;
+}
+
+[data-tema="onde"] {
+  --fondo: #07303b;  --pozzo: #04212a;  --barra: #04212a;  --testata: #07303b;  --su-testata: #f7ecd0;
+  --testo: #f7ecd0;  --velato: #9cc6c6;  --evidenza: #f4c552;
+  --tasto: #10687a;  --tasto-lato: #073c48;  --su-tasto: #f7ecd0;
+  --tasto2: #0b4a58; --tasto2-lato: #052b34; --su-tasto2: #f7ecd0;
+  --forte: #f4c552;  --forte-lato: #a97a19;  --su-forte: #2c1d00;
+  --fisso: #f08a6b;  --fisso-lato: #9c4329;  --su-fisso: #330d02;
+  --rosso: #b8322b;  --rosso-lato: #701814;  --su-rosso: #fff1e4;
+  --carta: #f7ecd0;  --inchiostro: #08323d;  --segnaposto: #5b6f6a;
+}
+
+[data-tema="blocchi"] {
+  --tondo: 0;
+  --carattere: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace;
+  --luce-tasto: inset 3px 3px 0 rgb(255 255 255 / .24), inset -3px -3px 0 rgb(0 0 0 / .26);
+  --incavo: none;
+  --ombra-testo: 1.5px 1.5px 0 rgb(0 0 0 / .55);
+  --fondo: #2a1f18;  --pozzo: #17100c;  --barra: #17100c;  --testata: #2a1f18;  --su-testata: #ffffff;
+  --testo: #ffffff;  --velato: #cdbba8;  --evidenza: #8fd65a;
+  --tasto: #666a6d;  --tasto-lato: #34373a;  --su-tasto: #ffffff;
+  --tasto2: #6a4a33; --tasto2-lato: #38261a; --su-tasto2: #ffffff;
+  --forte: #447a26;  --forte-lato: #254712;  --su-forte: #ffffff;
+  --fisso: #127a85;  --fisso-lato: #074149;  --su-fisso: #ffffff;
+  --rosso: #b3261a;  --rosso-lato: #63110a;  --su-rosso: #ffffff;
+  --carta: #dcc9a6;  --inchiostro: #2a1f18;  --segnaposto: #5f4f3d;
+}
+
+[data-tema="terminale"] {
+  --tondo: .35;
+  --carattere: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace;
+  --luce-tasto: inset 0 0 0 1.5px rgb(74 255 141 / .38);
+  --incavo: none;
+  --fondo: #000000;  --pozzo: #000000;  --barra: #04150b;  --testata: #000000;  --su-testata: #86ffb0;
+  --testo: #86ffb0;  --velato: #54b87a;  --evidenza: #ffcf40;
+  --tasto: #0a331b;  --tasto-lato: #04180c;  --su-tasto: #a3ffc3;
+  --tasto2: #051a0e; --tasto2-lato: #020d07; --su-tasto2: #86ffb0;
+  --forte: #3cf07f;  --forte-lato: #16863f;  --su-forte: #00210d;
+  --fisso: #ffcf40;  --fisso-lato: #8f6d0c;  --su-fisso: #241a00;
+  --rosso: #7d1626;  --rosso-lato: #430a13;  --su-rosso: #ffd6dc;
+  --carta: #0e4424;  --inchiostro: #b9ffd2;  --segnaposto: #74cf97;
+}
+
+[data-tema="filamento"] {
+  --tondo: 1.25;
+  --trama: repeating-linear-gradient(rgb(255 255 255 / .075) 0 1px, rgb(0 0 0 / .1) 1px 2px, transparent 2px 4px);
+  --incavo: none;
+  --fondo: #212329;  --pozzo: #121317;  --barra: #15161a;  --testata: #212329;  --su-testata: #f5f5f7;
+  --testo: #f5f5f7;  --velato: #b1b5c2;  --evidenza: #ff9445;
+  --tasto: #4a4f5c;  --tasto-lato: #262931;  --su-tasto: #ffffff;
+  --tasto2: #33363f; --tasto2-lato: #191b20; --su-tasto2: #f5f5f7;
+  --forte: #ff7f24;  --forte-lato: #a34406;  --su-forte: #2b1000;
+  --fisso: #26c6d3;  --fisso-lato: #0d6d76;  --su-fisso: #002529;
+  --rosso: #c4283f;  --rosso-lato: #721221;  --su-rosso: #ffffff;
+  --carta: #f5f5f7;  --inchiostro: #212329;  --segnaposto: #666a77;
+}
+
+[data-tema="gelato"] {
+  color-scheme: light;
+  --tondo: 1.7;
+  --luce-tasto: inset 0 2px 0 rgb(255 255 255 / .5);
+  --incavo: linear-gradient(rgb(255 255 255 / .3), rgb(255 255 255 / 0) 60%);
+  --fondo: #fbe3e8;  --pozzo: #f4d3a0;  --barra: #f3c3ce;  --testata: #8a1a3b;  --su-testata: #ffffff;
+  --testo: #471522;  --velato: #743c4b;  --evidenza: #96123c;
+  --tasto: #a9d489;  --tasto-lato: #6a9a4b;  --su-tasto: #1b330c;
+  --tasto2: #fff1a8; --tasto2-lato: #d3b74c; --su-tasto2: #423500;
+  --forte: #ff8fa9;  --forte-lato: #c14c69;  --su-forte: #430819;
+  --fisso: #b7a2f0;  --fisso-lato: #7459bd;  --su-fisso: #20104d;
+  --rosso: #a8143f;  --rosso-lato: #690823;  --su-rosso: #ffffff;
+  --carta: #ffffff;  --inchiostro: #471522;  --segnaposto: #8a5f6b;
+}
+
+[data-tema="gatto"] {
+  --tondo: 1.3;
+  --fondo: #1a1424;  --pozzo: #0d0913;  --barra: #0d0913;  --testata: #1a1424;  --su-testata: #f6effd;
+  --testo: #f6effd;  --velato: #b9a9cf;  --evidenza: #dcea4e;
+  --tasto: #574377;  --tasto-lato: #2f2343;  --su-tasto: #f6effd;
+  --tasto2: #372b4b; --tasto2-lato: #1d1629; --su-tasto2: #f6effd;
+  --forte: #dcea4e;  --forte-lato: #8b961e;  --su-forte: #232700;
+  --fisso: #f79db4;  --fisso-lato: #a24f67;  --su-fisso: #360a17;
+  --rosso: #ad3449;  --rosso-lato: #681a29;  --su-rosso: #fff0f2;
+  --carta: #f6effd;  --inchiostro: #2a1f3b;  --segnaposto: #6f6184;
+}

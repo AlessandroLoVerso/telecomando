@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telecomando</title>
+<link rel="icon" href="/icona.png">
+<link rel="stylesheet" href="/pc.css">
+</head>
+<body>
+<canvas id="pavimento"></canvas>
+<main>
+  <div id="qr" aria-label="QR code da inquadrare col telefono"></div>
+  <div class="lato">
+    <h1>Inquadra col telefono</h1>
+    <ol id="passi">
+      <li>Accendi Tailscale sul telefono.</li>
+      <li>Apri la fotocamera e inquadra il QR.</li>
+      <li>In Safari scegli Condividi, poi «Aggiungi alla schermata Home».</li>
+    </ol>
+    <p id="problema" role="alert" hidden></p>
+    <p class="spiega">Se il telefono chiede il codice:</p>
+    <div id="codice" aria-label="Codice"></div>
+    <p id="telefoni" role="status"></p>
+  </div>
+  <section>
+    <label><input type="checkbox" id="avvio"><span>Accendi il telecomando insieme a Windows<small id="avvio-nota"></small></span></label>
+    <label><input type="checkbox" id="lan"><span>Accetta anche dal Wi-Fi di casa, senza Tailscale<small>Da qui passa senza cifratura: chi è sulla stessa rete potrebbe leggere quello che scrivi e vedere lo schermo.</small></span></label>
+    <div class="bottoni">
+      <button id="nuovo">Cambia codice</button>
+      <button id="spegni" class="rosso">Chiudi il telecomando</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="/pc.js"></script>
+</body>
+</html>

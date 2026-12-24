@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Telecomando</title>
+<meta name="theme-color" content="#0f1a40">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Telecomando">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="/icona.png">
+<link rel="icon" href="/icona.png">
+<link rel="stylesheet" href="/temi.css">
+<link rel="stylesheet" href="/stile.css">
+<script src="/prima.js"></script>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 6.5v3.5"/></symbol>
+  <symbol id="i-tasti" viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="3"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 14.5h.01M18 14.5h.01M9.5 14.5h5"/></symbol>
+  <symbol id="i-media" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.2a8.2 8.2 0 0 1 0 11.6"/></symbol>
+  <symbol id="i-azioni" viewBox="0 0 24 24"><path d="M13.5 2.5 4.5 14H11l-.5 7.5 9-11.5H13z"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+  <symbol id="i-spegni" viewBox="0 0 24 24"><path d="M12 3v8.500M7 6.300a8 8 0 1 0 10 0"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path class="pieno" d="M3.5 5.2v13.6c0 .8.9 1.3 1.6.8l9-6.8a1 1 0 0 0 0-1.6l-9-6.8c-.7-.5-1.6 0-1.6.8z"/><path d="M17.5 5.5v13M21 5.5v13"/></symbol>
+  <symbol id="i-dopo" viewBox="0 0 24 24"><path class="pieno" d="M5 5.4v13.2c0 .8.9 1.3 1.6.8l8.8-6.6a1 1 0 0 0 0-1.6L6.600 4.600C5.900 4.100 5 4.600 5 5.400z"/><path d="M19 5v14"/></symbol>
+  <symbol id="i-prima" viewBox="0 0 24 24"><g transform="matrix(-1 0 0 1 24 0)"><path class="pieno" d="M5 5.4v13.2c0 .8.9 1.3 1.6.8l8.800-6.600a1 1 0 0 0 0-1.600L6.600 4.600C5.900 4.100 5 4.600 5 5.400z"/><path d="M19 5v14"/></g></symbol>
+  <symbol id="i-indietro10" viewBox="0 0 24 24"><path d="M11.500 6.500 6 12l5.500 5.500M18 6.500 12.500 12l5.500 5.500"/></symbol>
+  <symbol id="i-avanti10" viewBox="0 0 24 24"><path d="M12.500 6.500 18 12l-5.500 5.500M6 6.500 11.500 12 6 17.500"/></symbol>
+</svg>
+
+<div id="app" data-vista="mouse">
+  <header>
+    <span id="stato" role="status">Collegamento…</span>
+    <span id="ritardo"></span>
+    <button id="apri-temi" aria-label="Cambia tema"><canvas id="medaglione"></canvas></button>
+  </header>
+
+  <main>
+    <section class="vista" id="v-mouse">
+      <div id="pad" aria-label="Touchpad">
+        <canvas id="pavimento"></canvas>
+        <div id="guida">
+          <p><b>Un dito</b> muove il puntatore, un tocco fa clic.</p>
+          <p><b>Due dita</b> scorrono, un tocco fa clic destro, il pizzico fa zoom.</p>
+          <p><b>Tocca e ritocca tenendo giù</b> per trascinare.</p>
+          <p><b>Tre dita</b> su per vedere le finestre, giù per il desktop, di lato per cambiare app.</p>
+        </div>
+        <span id="gesto" aria-live="polite"></span>
+        <div id="rotella" aria-label="Rotella: scorri con un dito"></div>
+      </div>
+
+      <div class="scelta" role="radiogroup" id="marce" aria-label="Velocità del puntatore">
+        <button role="radio" data-marcia="preciso">Preciso</button>
+        <button role="radio" data-marcia="normale">Normale</button>
+        <button role="radio" data-marcia="veloce">Veloce</button>
+        <button role="radio" data-marcia="turbo">Turbo</button>
+      </div>
+      <div class="fila clic">
+        <button class="tasto" data-bottone="left">Sinistro</button>
+        <button class="tasto scuro" data-bottone="middle" aria-label="Clic centrale">Centro</button>
+        <button class="tasto" data-bottone="right">Destro</button>
+      </div>
+      <div class="fila modificatori" data-mod></div>
+      <div class="fila scrittura">
+        <button class="tasto rosso" data-k="esc">Esc</button>
+        <button class="tasto scuro" data-k="tab">Tab</button>
+        <button class="tasto" data-tastiera><svg><use href="#i-tasti"/></svg>Tastiera</button>
+        <button class="tasto scuro" data-k="backspace" aria-label="Cancella">⌫</button>
+        <button class="tasto forte" data-k="enter">Invio</button>
+      </div>
+    </section>
+
+    <section class="vista" id="v-schermo">
+      <div class="quadro">
+        <div id="finestra" aria-label="Schermo del PC: tocca per fare clic">
+          <canvas id="schermo"></canvas>
+          <svg id="punta" viewBox="0 0 20 26"><path d="M1.500 1.500v19l4.600-4 3 7.300 3.800-1.600-3-7.200h6.200z"/></svg>
+          <p id="attesa">Aspetto lo schermo del PC…</p>
+        </div>
+        <div id="comandi-schermo">
+          <button id="altro-schermo" hidden>Altro schermo</button>
+          <button id="ingrandisci">Ingrandisci</button>
+          <button data-tastiera>Tastiera</button>
+        </div>
+      </div>
+      <div class="fila clic">
+        <button class="tasto" data-bottone="left">Sinistro</button>
+        <button class="tasto scuro" data-bottone="middle" aria-label="Clic centrale">Centro</button>
+        <button class="tasto" data-bottone="right">Destro</button>
+      </div>
+    </section>
+
+    <section class="vista" id="v-tasti">
+      <div class="griglia sei" id="tasti-alti"></div>
+      <div class="basso">
+        <div class="fila modificatori" data-mod="altgr"></div>
+        <div class="scelta" id="scelta-tasti">
+          <button data-tastiera><svg><use href="#i-tasti"/></svg>Tastiera</button>
+          <button role="tab" data-pannello="frecce">Frecce</button>
+          <button role="tab" data-pannello="lettere">Lettere</button>
+          <button role="tab" data-pannello="numeri">Numeri</button>
+        </div>
+        <div class="pannello" id="p-frecce">
+          <button class="tasto scuro" data-k="home">Inizio</button>
+          <button class="tasto" data-k="up" aria-label="Freccia su">↑</button>
+          <button class="tasto scuro" data-k="pageup">Pag ↑</button>
+          <button class="tasto" data-k="left" aria-label="Freccia sinistra">←</button>
+          <button class="tasto" data-k="down" aria-label="Freccia giù">↓</button>
+          <button class="tasto" data-k="right" aria-label="Freccia destra">→</button>
+          <button class="tasto scuro" data-k="end">Fine</button>
+          <button class="tasto" data-k="space">Spazio</button>
+          <button class="tasto scuro" data-k="pagedown">Pag ↓</button>
+          <button class="tasto scuro" data-k="backspace" aria-label="Cancella">⌫</button>
+          <button class="tasto forte" data-k="enter">Invio</button>
+        </div>
+        <div class="pannello" id="p-lettere"></div>
+        <div class="pannello" id="p-numeri"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="v-media">
+      <div class="volume">
+        <div id="volume" class="cursore" role="slider" tabindex="0" aria-label="Volume del PC" aria-valuemin="0" aria-valuemax="100">
+          <div class="pieno"></div>
+          <span class="nome">Volume</span>
+          <output>–</output>
+        </div>
+        <div class="fila">
+          <button class="tasto scuro" data-k="volumedown" aria-label="Abbassa">−</button>
+          <button class="tasto scuro" id="muto" aria-pressed="false">Muto</button>
+          <button class="tasto scuro" data-k="volumeup" aria-label="Alza">+</button>
+        </div>
+      </div>
+      <div class="fila trasporto">
+        <button class="tasto" data-k="previous" aria-label="Brano precedente"><svg><use href="#i-prima"/></svg></button>
+        <button class="tasto forte" data-k="playpause" aria-label="Riproduci o metti in pausa"><svg><use href="#i-play"/></svg></button>
+        <button class="tasto" data-k="next" aria-label="Brano successivo"><svg><use href="#i-dopo"/></svg></button>
+      </div>
+      <h2>Nel video aperto</h2>
+      <div class="griglia tre" id="tasti-video"></div>
+    </section>
+
+    <section class="vista scorre" id="v-azioni"></section>
+
+    <section class="vista scorre" id="v-pc">
+      <h2>Appunti</h2>
+      <textarea id="testo-appunti" rows="4" placeholder="Incolla qui un link o un testo da mandare al PC" aria-label="Testo degli appunti"></textarea>
+      <div class="griglia due">
+        <button class="tasto forte" id="manda-appunti">Copia sul PC</button>
+        <button class="tasto" id="prendi-appunti">Prendi dal PC</button>
+        <button class="tasto scuro" id="digita-appunti">Scrivi dov'è il cursore</button>
+        <button class="tasto scuro" id="copia-qui">Copia sul telefono</button>
+      </div>
+
+      <h2>Accensione</h2>
+      <div class="griglia due">
+        <button class="tasto" data-pc="blocca">Blocca</button>
+        <button class="tasto" data-pc="schermi">Spegni gli schermi</button>
+        <button class="tasto" data-pc="sospendi">Sospendi</button>
+        <button class="tasto rosso" data-pc="riavvia">Riavvia</button>
+        <button class="tasto rosso largo" data-pc="spegni">Spegni il PC</button>
+      </div>
+
+      <h2>Sensibilità</h2>
+      <div class="cursore piccolo" role="slider" tabindex="0" data-regola="puntatore" aria-label="Velocità del puntatore"><div class="pieno"></div><span class="nome">Puntatore</span><output></output></div>
+      <div class="cursore piccolo" role="slider" tabindex="0" data-regola="scorrimento" aria-label="Velocità dello scorrimento"><div class="pieno"></div><span class="nome">Scorrimento</span><output></output></div>
+      <button class="interruttore" id="naturale" role="switch">La pagina segue il dito</button>
+
+      <button class="testo" id="scollega">Scollega questo telefono</button>
+    </section>
+  </main>
+
+  <section id="scrittoio">
+      <div id="campo-riga">
+        <textarea id="campo" rows="1" autocomplete="off" enterkeyhint="enter" placeholder="Scrivi o detta: appare sul PC" aria-label="Testo da scrivere sul PC"></textarea>
+        <button class="tasto ocra" id="chiudi-campo">Fine</button>
+      </div>
+      <div class="fila modificatori" data-mod></div>
+      <div class="fila frecce-riga">
+        <button class="tasto rosso" data-k="esc">Esc</button>
+        <button class="tasto scuro" data-k="tab">Tab</button>
+        <button class="tasto" data-k="left" aria-label="Freccia sinistra">←</button>
+        <button class="tasto" data-k="up" aria-label="Freccia su">↑</button>
+        <button class="tasto" data-k="down" aria-label="Freccia giù">↓</button>
+        <button class="tasto" data-k="right" aria-label="Freccia destra">→</button>
+        <button class="tasto scuro" data-k="delete">Canc</button>
+      </div>
+  </section>
+
+  <nav>
+    <button data-vai="mouse"><svg><use href="#i-mouse"/></svg>Mouse</button>
+    <button data-vai="schermo"><svg><use href="#i-pc"/></svg>Schermo</button>
+    <button data-vai="tasti"><svg><use href="#i-tasti"/></svg>Tasti</button>
+    <button data-vai="media"><svg><use href="#i-media"/></svg>Audio</button>
+    <button data-vai="azioni"><svg><use href="#i-azioni"/></svg>Azioni</button>
+    <button data-vai="pc"><svg><use href="#i-spegni"/></svg>PC</button>
+  </nav>
+
+  <div id="conto" hidden><span></span><button class="tasto forte">Annulla</button></div>
+  <div id="avviso" role="alert" hidden></div>
+</div>
+
+<form id="ingresso" hidden>
+  <h1>Collega il PC</h1>
+  <p>Inquadra il QR che vedi sul computer, oppure scrivi il codice che c'è sotto.</p>
+  <input id="codice" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" aria-label="Codice di 8 caratteri" placeholder="ABCD-2345">
+  <p id="ingresso-errore" role="alert"></p>
+  <button class="tasto forte">Collega</button>
+</form>
+
+<dialog id="temi" aria-label="Scegli il tema">
+  <h2>Tema</h2>
+  <div id="campioni"></div>
+</dialog>
+
+<dialog id="conferma">
+  <h2></h2>
+  <p></p>
+  <div class="griglia due">
+    <button class="tasto" value="no">Lascia stare</button>
+    <button class="tasto rosso" value="si"></button>
+  </div>
+</dialog>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
