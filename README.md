@@ -129,3 +129,7 @@ python telecomando.py --prova
 ```
 
 Il primo comando fa le prove automatiche; il secondo parte senza toccare mouse e tastiera.
+
+## Licenza
+
+[MIT](LICENSE): puoi usarlo, modificarlo e ridistribuirlo, lasciando il nome di chi l'ha fatto.
